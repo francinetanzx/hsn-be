@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 origins = [
     "http://localhost:3000",  
-    "https://francinetanzx.github.io/hsn/", 
+    "https://francinetanzx.github.io", 
 ]
 
 # Load environment variables

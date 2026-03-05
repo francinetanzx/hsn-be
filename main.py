@@ -5,6 +5,13 @@ from dotenv import load_dotenv
 import httpx
 import uvicorn
 
+from fastapi.middleware.cors import CORSMiddleware
+
+origins = [
+    "http://localhost:3000",  
+    "https://francinetanzx.github.io/hsn/", 
+]
+
 # Load environment variables
 load_dotenv()
 
@@ -15,6 +22,14 @@ if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
     raise RuntimeError("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID in .env file")
 
 app = FastAPI(title="Telegram FastAPI Example")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,   
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class MessageRequest(BaseModel):
     text: str
